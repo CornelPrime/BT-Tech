@@ -1,0 +1,8 @@
+{
+  "name": "bt-tech-website",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/scene.js --bundle --minify --format=iife --outfile=assets/js/scene.js"
+  },
+  "devDependencies": { "esbuild": "^0.24.0", "three": "0.170.0" }
+}
