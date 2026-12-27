@@ -24,7 +24,13 @@
   if (BT.email) ways.push([BT.email, 'mailto:' + BT.email]);
   for (const k of ['instagram', 'facebook', 'tiktok']) if (BT[k]) ways.push([k === 'tiktok' ? 'TikTok' : k[0].toUpperCase() + k.slice(1), BT[k]]);
   $$('.ways').forEach(u => { ways.forEach(([t, h]) => u.append(el('li', {}, el('a', { href: h, textContent: t })))); if (BT.address) u.append(el('li', { textContent: BT.address })); u.hidden = !u.children.length; });
-  if (wa) document.body.append(el('a', { className: 'btn wa', href: waLink('Hello BT-Tech, I would like to talk about solar.'), textContent: 'WhatsApp us' }));
+  if (wa) {
+    const chat = el('a', { className: 'btn wa', href: waLink('Hello BT-Tech, I would like to talk about solar.'), textContent: 'WhatsApp us' });
+    document.body.append(chat);
+    // keep the floating button off the hero controls and the contact form
+    const over = new Set(), watch = new IntersectionObserver(es => { es.forEach(e => over[e.isIntersecting ? 'add' : 'delete'](e.target)); chat.hidden = over.size > 0; });
+    $$('.dial, #contact').forEach(n => watch.observe(n));
+  }
   if (!wa && !BT.email) console.warn('BT-Tech site: add a WhatsApp number or email in assets/js/config.js. Until then the enquiry form can only copy the message.');
   $$('.yr').forEach(n => { n.textContent = new Date().getFullYear(); });
 
