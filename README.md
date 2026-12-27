@@ -7,3 +7,8 @@ Plain HTML, CSS and JavaScript. Open `index.html` in a browser, or upload this w
 - **Text:** directly in `index.html` and `installations.html`.
 - **3D hero:** source is `src/scene.js`. After changing it, run `npm install` once, then `npm run build`.
 - **Link previews:** once you have a domain, change `og:image` in both pages to the full address, e.g. `https://yourdomain/assets/img/share.jpg`.
+
+```
+cd /Users/cornelprime/Study/Work/BT-Tech/website
+python3 -m http.server 8036
+```
