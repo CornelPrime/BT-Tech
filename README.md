@@ -6,6 +6,7 @@ Plain HTML, CSS and JavaScript. Open `index.html` in a browser, or upload this w
 - **Photos:** `assets/js/photos.js`, with instructions at the top.
 - **Text:** directly in `index.html` and `installations.html`.
 - **3D hero:** source is `src/scene.js`. After changing it, run `npm install` once, then `npm run build`.
+- **Powered by Cornelprime:** the badge at the end of the footer in both pages. If the company site moves, change its address there.
 - **Link previews:** once you have a domain, change `og:image` in both pages to the full address, e.g. `https://yourdomain/assets/img/share.jpg`.
 
 ```
